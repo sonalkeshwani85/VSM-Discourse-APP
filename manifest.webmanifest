@@ -1,0 +1,40 @@
+{
+ "name": "VSM Motivational Discourse",
+ "short_name": "VSM Discourse",
+ "description": "Talks by Dr. Shivendra Kumar Kashyap: find answers to life's questions and watch every discourse.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#f3effb",
+ "theme_color": "#3d2763",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "./",
+ "shortcuts": [
+  {
+   "name": "Find Answer",
+   "url": "./#find"
+  },
+  {
+   "name": "Discourses",
+   "url": "./#talks"
+  }
+ ]
+}
