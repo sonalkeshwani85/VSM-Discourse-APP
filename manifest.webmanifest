@@ -1,13 +1,13 @@
 {
- "name": "VSM Motivational Discourse",
- "short_name": "VSM Discourse",
+ "name": "VSM Discourse Series",
+ "short_name": "VSM Discourse Series",
  "description": "Talks by Dr. Shivendra Kumar Kashyap: find answers to life's questions and watch every discourse.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#f3effb",
- "theme_color": "#3d2763",
+ "background_color": "#fffaf1",
+ "theme_color": "#fddfce",
  "icons": [
   {
    "src": "icon-192.png",
