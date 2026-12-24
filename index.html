@@ -37,19 +37,24 @@ h2{font-size:clamp(26px,5vw,36px)}
 .kick{font-size:14px;font-weight:600;color:var(--muted)}
 .sub{color:var(--text);font-size:17px;margin:6px 0 0}
 section.view{display:grid;gap:22px}
-.top{display:flex;justify-content:flex-end;margin-bottom:-8px}
-.fl{min-height:40px;padding:6px 16px;border-radius:999px;border:0;background:rgba(255,255,255,.75);color:var(--ink);font-weight:600;font-size:15px}
-.fl:hover{background:#fff}
 /* home */
-.cover{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;background:rgba(255,255,255,.82);border-radius:30px;padding:24px;box-shadow:0 16px 44px -20px rgba(169,123,96,.42)}
-.cover .who{display:flex;gap:10px;align-items:center;margin-bottom:6px}
-.cover .who img{width:46px;height:46px}
-.cover p{margin:10px 0 0}
-.cover b{color:var(--ink)}
-.portrait{width:136px;height:136px;border-radius:50%;object-fit:cover;object-position:top;border:5px solid #fff;box-shadow:0 0 0 3px var(--rose)}
-.next{display:grid;gap:10px;background:linear-gradient(160deg,#fddac5,#fffaf1 55%,#fbdde5);color:var(--ink);border-radius:30px;padding:22px 24px;box-shadow:0 16px 44px -20px rgba(169,123,96,.42)}
-.next p{margin:0}
-.next a.join{justify-self:start;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 24px;min-height:46px}
+.hero{min-height:calc(100svh - 130px - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:grid;align-content:center;justify-items:center;text-align:center;gap:14px;padding:12px 8px 28px;position:relative}
+.hero .org{display:grid;justify-items:center;gap:6px}
+.hero .org img{width:60px;height:60px}
+.hero h1{font-size:clamp(36px,9.5vw,64px);line-height:1.12;max-width:14ch}
+.portrait{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:top;border:6px solid #fff;box-shadow:0 0 0 3px var(--rose),0 18px 40px -18px rgba(169,123,96,.6);margin-top:6px}
+.hero .by{margin:0;max-width:34ch;font-size:17px}
+.hero .by b{display:block;color:var(--ink);font-size:20px;font-family:var(--fd);font-weight:500}
+.hint{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--muted);text-decoration:none}
+.hint::after{content:"";width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px) rotate(45deg)}}
+.next{display:grid;justify-items:center;text-align:center;gap:10px;background:linear-gradient(160deg,#fddac5,#fffaf1 55%,#fbdde5);color:var(--ink);border-radius:30px;padding:26px 22px;box-shadow:0 16px 44px -20px rgba(169,123,96,.42);scroll-margin-top:16px}
+.next p{margin:0;text-wrap:balance}
+.qr{display:grid;justify-items:center;gap:6px;background:#fff;border-radius:22px;padding:14px 14px 10px;box-shadow:0 0 0 3px #1f3a5c22}
+.qr img{width:190px;height:190px;display:block}
+.qr span{font:600 15px var(--fb);color:#1f3a5c}
+.qr small{font-size:13px;color:#1f3a5c}
+.next a.join{background:var(--ink);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 26px;min-height:46px}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .tile{display:grid;gap:4px;text-align:left;border:0;background:rgba(255,255,255,.88);border-radius:26px;padding:18px;min-height:116px;box-shadow:0 12px 30px -16px rgba(169,123,96,.42)}
 .tile:hover,.th:hover{background:#fef4f7}
@@ -88,7 +93,7 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-tem
 nav.tabs button{display:grid;justify-items:center;gap:2px;background:none;border:0;border-radius:16px;padding:6px 4px;min-height:54px;font-size:13px;font-weight:700;color:var(--muted)}
 nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs button[aria-current=page]{color:var(--ink);background:var(--blush)}
-@media(max-width:520px){.cover{grid-template-columns:minmax(0,1fr);padding:20px}.portrait{width:112px;height:112px;grid-row:1;justify-self:center}.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.th{min-height:0;padding:16px 14px}.th .bq{display:none}.th .nm{font-size:18.5px}.tile b{font-size:21px}}
+@media(max-width:520px){.portrait{width:130px;height:130px}.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.th{min-height:0;padding:16px 14px}.th .bq{display:none}.th .nm{font-size:18.5px}.tile b{font-size:21px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* in-app player */
 .player{position:fixed;inset:0;z-index:20;background:rgba(52,30,24,.96);display:grid;place-items:center;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
@@ -111,20 +116,19 @@ nav.tabs button[aria-current=page]{color:var(--ink);background:var(--blush)}
   <div class="pframe" id="pframe"></div>
   <a class="pyt" id="pyt" href="#" target="_blank" rel="noopener">Open in YouTube</a>
  </div></div>
- <div class="top"><button type="button" class="fl" id="fl-toggle">Stop flowers</button></div>
  <section class="view" id="v-home" aria-label="Home">
-  <div class="cover">
-   <div>
-    <div class="who"><img src="logo.png" alt="Vivekanand Swadhyay Mandal logo"><span class="kick">Vivekanand Swadhyay Mandal</span></div>
-    <h1>VSM Motivational Discourse</h1>
-    <p>Talks by <b>Dr. Shivendra Kumar Kashyap</b>, Vice Chancellor, G. B. Pant University of Agriculture and Technology, Pantnagar, on living with purpose, peace and inner strength.</p>
-   </div>
+  <div class="hero">
+   <div class="org"><img src="logo.png" alt="Vivekanand Swadhyay Mandal logo"><span class="kick">Vivekanand Swadhyay Mandal</span></div>
+   <h1>VSM Motivational Discourse Series</h1>
    <img class="portrait" src="photo.jpg" alt="Dr. Shivendra Kumar Kashyap">
+   <p class="by"><b>Dr. Shivendra Kumar Kashyap</b>Vice Chancellor, G. B. Pant University of Agriculture and Technology, Pantnagar</p>
+   <a class="hint" href="#join" data-scroll="join">Scroll down</a>
   </div>
-  <div class="next">
+  <div class="next" id="join">
    <span class="kick">Monthly discourse</span>
    <h2>Join us live on Zoom</h2>
    <p>Last Sunday of every month · open for all</p>
+   <div class="qr"><img src="qr.png" alt="QR code to register for the monthly Zoom discourse"><span>Scan to join</span><small>Last Sunday of every month</small></div>
    <a class="join" href="https://docs.google.com/forms/d/e/1FAIpQLSfhngh-tWQr1SW3j7zBgkoe8D9cVsvuAIfuiEU5KirKPSG-CQ/viewform?usp=dialog" target="_blank" rel="noopener">Register to join</a>
   </div>
   <div class="tiles">
@@ -236,6 +240,8 @@ document.addEventListener('click', e => {
   if (a && D.vids[a.dataset.v]) { e.preventDefault(); openPlayer(a.dataset.v); }
 });
 document.addEventListener('click', e => {
+  const sc = e.target.closest('[data-scroll]');
+  if (sc) { e.preventDefault(); $(sc.dataset.scroll).scrollIntoView({ behavior: 'smooth' }); return; }
   const g = e.target.closest('[data-go]');
   if (g) { const to = '#' + g.dataset.go; if (location.hash === to) show(); else location.hash = to; return; }
   const q = e.target.closest('[data-q]');
@@ -252,7 +258,6 @@ if ('serviceWorker' in navigator) window.addEventListener('load', () => navigato
 </script>
 <script>{
 const $p = id => document.getElementById(id);
-const btn = $p('fl-toggle');
 const cv = [$p('petals-back'), $p('petals-front')], cx = cv.map(c => c.getContext('2d'));
 const S = 96;
 function sprite(draw) { const c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'); g.translate(S / 2, S / 2); draw(g); return c; }
@@ -284,8 +289,7 @@ function draw() { cx.forEach(c => c.clearRect(0, 0, W, H));
 function step(now) { const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
   P.forEach((p, k) => { p.t += dt; p.y += p.v * dt; p.x += 5 * dt; p.r += p.vr * dt; if (p.y > H + 40) P[k] = make(p.i, false); });
   draw(); raf = requestAnimationFrame(step); }
-function run() { cancelAnimationFrame(raf); raf = 0; btn.textContent = on ? 'Stop flowers' : 'Start flowers'; if (on && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(step); } else draw(); }
-btn.addEventListener('click', () => { on = !on; run(); });
+function run() { cancelAnimationFrame(raf); raf = 0; if (on && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(step); } else draw(); }
 document.addEventListener('visibilitychange', run);
 addEventListener('resize', size);
 size(); run();
